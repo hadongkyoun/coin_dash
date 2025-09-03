@@ -40,7 +40,7 @@ func spawn_coins():
 		c.screensize = screensize
 		c.position = Vector2(randi_range(0, screensize.x), 
 							randi_range(0, screensize.y))
-	
+	$LevelSound.play()
 
 
 func _on_game_timer_timeout() -> void:
@@ -52,10 +52,10 @@ func _on_game_timer_timeout() -> void:
 func _on_player_hurt() -> void:
 	game_over()
 	
-
 func _on_player_pickup() -> void:
 	score+=1
 	$HUD.update_score(score)
+	$CoinSound.play()
 	
 func game_over():
 	playing = false
@@ -63,6 +63,7 @@ func game_over():
 	get_tree().call_group("coins", "queue_free")
 	$HUD.show_game_over()
 	$Player.die()
+	$EndSound.play()
 	
 	
 func _on_hud_start_game() -> void:

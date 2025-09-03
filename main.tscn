@@ -1,10 +1,13 @@
-[gd_scene load_steps=6 format=3 uid="uid://dnts2q66lb2yv"]
+[gd_scene load_steps=9 format=3 uid="uid://dnts2q66lb2yv"]
 
 [ext_resource type="Texture2D" uid="uid://bk42k47ldalbw" path="res://assets/grass.png" id="1_0xm2m"]
 [ext_resource type="Script" uid="uid://bs7oo65mvg1ql" path="res://main.gd" id="1_h2yge"]
 [ext_resource type="PackedScene" uid="uid://bt4bs63ydjwa8" path="res://coin.tscn" id="2_1bvp3"]
 [ext_resource type="PackedScene" uid="uid://6peic74c80ls" path="res://player.tscn" id="2_h2yge"]
 [ext_resource type="PackedScene" uid="uid://cbsgyqlxdxacg" path="res://hud.tscn" id="5_lquwl"]
+[ext_resource type="AudioStream" uid="uid://c5tsnkliq66ak" path="res://assets/audio/Coin.wav" id="6_5vw27"]
+[ext_resource type="AudioStream" uid="uid://bhnj6bhq3a6p0" path="res://assets/audio/Level.wav" id="7_kek77"]
+[ext_resource type="AudioStream" uid="uid://x3i1ans03mu" path="res://assets/audio/EndSound.wav" id="8_4c57u"]
 
 [node name="Main" type="Node"]
 script = ExtResource("1_h2yge")
@@ -24,6 +27,15 @@ stretch_mode = 1
 [node name="GameTimer" type="Timer" parent="."]
 
 [node name="HUD" parent="." instance=ExtResource("5_lquwl")]
+
+[node name="CoinSound" type="AudioStreamPlayer2D" parent="."]
+stream = ExtResource("6_5vw27")
+
+[node name="LevelSound" type="AudioStreamPlayer2D" parent="."]
+stream = ExtResource("7_kek77")
+
+[node name="EndSound" type="AudioStreamPlayer2D" parent="."]
+stream = ExtResource("8_4c57u")
 
 [connection signal="hurt" from="Player" to="." method="_on_player_hurt"]
 [connection signal="pickup" from="Player" to="." method="_on_player_pickup"]
